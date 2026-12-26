@@ -282,7 +282,7 @@ const articlesMeta = articles.map(a => ({
 }));
 
 // 合集分类：按预定义顺序排列，未定义的新合集按文章数倒序追加
-const COLLECTION_ORDER = ['音乐', '电脑浏览器使用', '电脑优化', '网页交互'];
+const COLLECTION_ORDER = ['音乐', '电脑浏览器使用', '电脑优化', '网页交互', '安卓软件'];
 const collMap = {};
 articles.forEach(a => { if (a.collection) collMap[a.collection] = (collMap[a.collection] || 0) + 1; });
 const collNames = Object.keys(collMap);
