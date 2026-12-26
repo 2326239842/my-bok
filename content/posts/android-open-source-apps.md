@@ -108,7 +108,7 @@ MusicFree 是一个「**播放器本身不带任何音源**」的音乐 App：�
 
 **主要功能：**
 
-- **插件化**：侧边栏「插件管理」里从网络地址或本地文件导入插件，示例插件仓库在 GitHub 的 MusicFreePlugins
+- **插件化**：侧边栏「插件管理」里从网络地址或本地文件导入插件；官方示例插件在 GitHub 的 MusicFreePlugins，本文实测可用的插件地址见下方
 - **本地音乐**：扫描手机和 SD 卡里的音频（包括 m4b 有声书），按文件夹 / 专辑 / 歌手浏览
 - **歌词**：歌词缓存、译文显示、时间偏移、手动搜索关联，安卓端还支持桌面歌词卡和状态栏歌词
 - **播放**：自研播放引擎，支持均衡器、定时关闭、播放倍速、失败自动换源
@@ -119,6 +119,45 @@ MusicFree 是一个「**播放器本身不带任何音源**」的音乐 App：�
 ![MusicFree 界面：首页、播放页、歌词页和搜索页](/images/android-musicfree-shots.webp)
 
 **下载地址：** [github.com/maotoumao/MusicFree/releases](https://github.com/maotoumao/MusicFree/releases)（最新 v1.0.2，arm64 安装包约 28 MB）
+
+### 🔌 MusicFree 必装插件（实测可用）
+
+> MusicFree 本体不带任何音源，装完软件第一步就是装插件，否则搜索框都是空的。
+
+**安装步骤：**
+
+- **第 1 步**：打开 MusicFree，点左上角菜单打开侧边栏，进入「插件管理」
+- **第 2 步**：点右上角「+」，选择「从网络地址安装」
+- **第 3 步**：粘贴下面任意一个插件地址并确认，装完返回首页就能搜索和播放了
+
+以下插件来自 GitHub 仓库 [ThomasBy2025/musicfree](https://github.com/ThomasBy2025/musicfree)，其中「网易音乐」是我在安卓上实测可用的，腾讯、酷狗、酷我都由同一作者维护：
+
+| 插件 | 平台 | 版本 | 文件 |
+|:--------|:--------|:------|:------|
+| 网易音乐（实测可用） | 网易云音乐 | 2025.09.14 | wy.js |
+| 腾讯音乐 | QQ 音乐 | 2025.09.13 | tx.js |
+| 酷狗音乐 | 酷狗 | 2025.10.01 | kg.js |
+| 酷我音乐 | 酷我 | 2025.09.16 | kw.js |
+
+**直接复制下面地址安装：**
+
+```
+# 网易云音乐（实测可用）
+https://raw.githubusercontent.com/ThomasBy2025/musicfree/refs/heads/main/plugins/wy.js
+
+# QQ 音乐
+https://raw.githubusercontent.com/ThomasBy2025/musicfree/refs/heads/main/plugins/tx.js
+
+# 酷狗音乐
+https://raw.githubusercontent.com/ThomasBy2025/musicfree/refs/heads/main/plugins/kg.js
+
+# 酷我音乐
+https://raw.githubusercontent.com/ThomasBy2025/musicfree/refs/heads/main/plugins/kw.js
+```
+
+- 如果 `raw.githubusercontent.com` 在你的网络下打不开，可以去仓库的 [plugins.json](https://github.com/ThomasBy2025/musicfree/blob/main/plugins/plugins.json) 看作者提供的带中转地址
+- 部分插件在「插件设置」里有「用户变量」（如网易云 cookie、酷狗 token），不填一般也能搜索和播放免费歌曲；需要登录才能听的内容请按插件说明自己填写
+- 插件会随平台接口变化偶尔失效，遇到搜不到歌先检查插件是否有新版本，或者换一个音源插件试试
 
 > ⚠️ 官方提醒：小米、华为、vivo 等**应用市场上的「MusicFree」是套名字和 Logo 的广告软件**，与本项目无关。插件请从可信来源安装，第三方插件产生的版权问题由使用者自行承担。
 
