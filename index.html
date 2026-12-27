@@ -802,9 +802,9 @@ async function renderDetailComments(a) {
     <div class="cmt-text">${esc(c.content)}</div>
   </div>`;
   }).join('') || '<div style="font-size:.85rem;color:var(--tx3)">暂无评论，来说点什么吧 ✍️</div>';
-  // 更新评论数
-  const infoEl = document.querySelector('.d-info span:last-child');
-  if (infoEl) infoEl.textContent = '💬 ' + cmts.length + ' 条评论';
+  // 更新评论数（只改数字，避免出现「8 条评论 条评论」）
+  const infoEl = document.getElementById('cmtCountLabel');
+  if (infoEl) infoEl.textContent = String(cmts.length);
   const titleEl = document.querySelector('.comments h3');
   if (titleEl) titleEl.textContent = '💬 评论 (' + cmts.length + ')';
 }
