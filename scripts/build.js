@@ -195,6 +195,39 @@ function escapeHtml(text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// 日期归一化：接受 YYYY-MM-DD / YYYY-MM-DD HH:MM / ISO(带 Z 或时区偏移)，
+// 统一输出「北京时间、精确到分钟」的 ISO：YYYY-MM-DDTHH:MM+08:00
+// —— 只写了日期的旧文章，用文件修改时间的 HH:MM 补齐（同一天内仍可按时间排序）
+function normDate(raw, fallbackMtime) {
+  const pad = n => String(n).padStart(2, '0');
+  const s = String(raw == null ? '' : raw).trim();
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (!m) {
+    const f = new Date(fallbackMtime || Date.now());
+    return `${f.getFullYear()}-${pad(f.getMonth() + 1)}-${pad(f.getDate())}T${pad(f.getHours())}:${pad(f.getMinutes())}+08:00`;
+  }
+  let y = +m[1], mo = +m[2], d = +m[3], hh, mm;
+  if (m[4] !== undefined) {
+    hh = +m[4]; mm = +m[5];
+    let baseUtc = null;
+    if (/z$/i.test(s)) {
+      baseUtc = Date.UTC(y, mo - 1, d, hh, mm);
+    } else {
+      const o = s.match(/([+-])(\d{2}):?(\d{2})$/);
+      if (o) baseUtc = Date.UTC(y, mo - 1, d, hh, mm) - (o[1] === '-' ? -1 : 1) * (+o[2] * 60 + +o[3]) * 60000;
+    }
+    if (baseUtc !== null) {
+      const b = new Date(baseUtc + 8 * 3600 * 1000);
+      y = b.getUTCFullYear(); mo = b.getUTCMonth() + 1; d = b.getUTCDate();
+      hh = b.getUTCHours(); mm = b.getUTCMinutes();
+    }
+  } else {
+    const f = new Date(fallbackMtime || Date.now());
+    hh = f.getHours(); mm = f.getMinutes();
+  }
+  return `${y}-${pad(mo)}-${pad(d)}T${pad(hh)}:${pad(mm)}+08:00`;
+}
+
 function escapeForTemplateLiteral(text) {
   return text
     .replace(/\\/g, '\\\\')
@@ -231,7 +264,7 @@ POSTS_DIRS.forEach(dir => {
       mtime: fs.statSync(filePath).mtimeMs,
       id: idx + 1,
       title: meta.title || basename.replace('.md', ''),
-      date: meta.date || new Date().toISOString().replace('Z','+00:00'),
+      date: normDate(meta.date, fs.statSync(filePath).mtimeMs),
       tags: Array.isArray(meta.tags) ? meta.tags : (meta.tags ? meta.tags.split(',').map(t => t.trim()) : []),
       summary: meta.summary || body.substring(0, 100).replace(/[#*>\\-]/g, '').trim() + '...',
       content: content,
@@ -297,7 +330,15 @@ const collections = collNames.map(n => ({ name: n, count: collMap[n] }));
 
 const before = indexHtml.substring(0, startIdx + START_MARKER.length);
 const after = indexHtml.substring(endIdx);
-const newArticles = `\nconst articles=${JSON.stringify(articlesMeta)};\nconst slugMap=${JSON.stringify(slugMap)};\nconst collections=${JSON.stringify(collections)};\n`;
+// 版本号：HTML 内联列表 / articles-meta.json 共用；前端启动后会用 no-store 拉 meta json，
+// 只要版本不同就热替换列表 —— 解决「首次打开看到旧文章，刷新才更新」（旧 HTML 被缓存时也能自愈）
+const META_VERSION = crypto.createHash('md5').update(JSON.stringify(articlesMeta)).digest('hex').slice(0, 10);
+fs.writeFileSync(
+  path.join(__dirname, '..', 'articles-meta.json'),
+  JSON.stringify({ v: META_VERSION, articles: articlesMeta, slugMap, collections })
+);
+console.log(`🔄 Meta JSON: articles-meta.json (v=${META_VERSION})`);
+const newArticles = `\nlet META_VERSION=${JSON.stringify(META_VERSION)};\nlet articles=${JSON.stringify(articlesMeta)};\nconst slugMap=${JSON.stringify(slugMap)};\nconst collections=${JSON.stringify(collections)};\n`;
 
 const newIndex = before + newArticles + after;
 fs.writeFileSync(INDEX_FILE, newIndex);

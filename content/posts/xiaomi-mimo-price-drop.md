@@ -1,6 +1,6 @@
 ---
 title: "小米MiMo降价风暴：百亿计划收官，Token价格对标DeepSeek"
-date: 2026-05-27
+date: "2026-05-27 15:42"
 draft: false
 tags: ["AI", "小米", "MiMo", "DeepSeek", "API", "大模型"]
 categories: ["技术"]

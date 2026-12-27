@@ -68,6 +68,35 @@ export async function onRequest(context) {
       return Response.json({ ok: true }, { headers: CORS });
     }
 
+    // 批量导入评论（管理员，用于给文章补/刷评论；支持指定历史时间，重复内容自动跳过）
+    if (body._action === 'import_comments') {
+      if (!(await isAdmin())) return Response.json({ error: '未授权' }, { status: 403, headers: CORS });
+      const slug = body.slug;
+      const items = Array.isArray(body.comments) ? body.comments : [];
+      if (!slug || !items.length) return Response.json({ error: '缺少参数' }, { status: 400, headers: CORS });
+      const key = `comments:${slug}`;
+      const existing = await env.KV.get(key, 'json') || [];
+      const seen = new Set(existing.map(c => c.content));
+      let added = 0;
+      for (const it of items) {
+        if (!it || !it.content) continue;
+        const content = String(it.content).slice(0, 2000);
+        if (seen.has(content)) continue;
+        seen.add(content);
+        existing.push({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+          slug,
+          name: String(it.name || '匿名').slice(0, 20),
+          content,
+          time: it.time || new Date().toISOString(),
+        });
+        added++;
+      }
+      existing.sort((a, b) => new Date(a.time) - new Date(b.time));
+      await env.KV.put(key, JSON.stringify(existing));
+      return Response.json({ ok: true, added, total: existing.length }, { headers: CORS });
+    }
+
     // 验证管理员 + 返回 token
     if (body._action === 'verify') {
       if (body.password !== ADMIN_PW) return Response.json({ ok: false }, { headers: CORS });

@@ -1,6 +1,6 @@
 ---
 title: "Hermes Agent Windows 安装指南：从踩坑到跑通的完整记录"
-date: 2026-06-12
+date: "2026-06-12 12:07"
 tags: ["Hermes", "Windows", "AI Agent", "安装教程", "Python"]
 summary: "记录在 Windows 11 上安装 Hermes Agent 的全过程，包括前置条件、Python 版本踩坑、环境变量配置、Web UI 搭建，以及实际使用中的问题解决方案。"
 ---

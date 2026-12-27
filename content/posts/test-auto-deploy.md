@@ -1,6 +1,6 @@
 ---
 title: "自动部署测试文章"
-date: 2026-05-18
+date: "2026-05-18 08:07"
 draft: false
 tags: ["测试", "部署"]
 categories: ["技术"]

@@ -1,6 +1,6 @@
 ---
 title: "疲惫的一天"
-date: 2026-05-17
+date: "2026-05-17 00:09"
 draft: false
 tags: ["生活", "随笔"]
 categories: ["生活"]

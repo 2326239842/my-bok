@@ -1,6 +1,6 @@
 ---
 title: "用AI做PPT踩的坑：从手写COM自动化到复用Skill组件库"
-date: 2026-06-19
+date: "2026-06-19 13:10"
 tags: ["AI", "PPT", "PowerPoint", "COM自动化", "Hermes", "复盘"]
 summary: "一次真实的AI辅助PPT制作复盘——期望、妥协、技术选型与最终交付。用AI做16页经济分析PPT，踩了调研超时、对齐bug、重复造轮子、import失败四个坑。"
 ---

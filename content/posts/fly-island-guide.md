@@ -1,6 +1,6 @@
 ---
 title: "我把灵动岛搬到了 Windows：fly-island 三周使用记，顺手给它挂上学生代金券"
-date: 2026-12-26
+date: "2026-12-26 21:28"
 collection: "电脑优化"
 tags: ["灵动岛", "fly-island", "Windows", "效率工具", "开源", "Hermes"]
 summary: "12 月 4 日装上的 fly-island，现在是我开机自启列表里唯一一个不干活也愿意留着的小东西。这篇写清楚它是什么、我每天真正在用的功能、接 Hermes 时踩的窗口聚焦坑，以及它顶部那排额度环怎么从 WANTOKEN 700 折腾成 CNY 288.46。"

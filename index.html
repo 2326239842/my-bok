@@ -433,8 +433,43 @@ a:hover{color:var(--ac-h);text-decoration:underline}
 
 </style>
 <style>
-/* ═══ 草地背景 + 透明度开关 ═══ */
-#grassBG{position:fixed;inset:0;z-index:-1;background:url('images/grass-mountains.webp') center/cover no-repeat, url('images/grass-mountains.jpg') center/cover no-repeat;opacity:.35;transition:opacity .3s;pointer-events:none}
+/* ═══ 纯 CSS 科技渐变背景（不用任何图片）+ 透明度开关 ═══ */
+#grassBG{position:fixed;inset:0;z-index:-1;opacity:.45;transition:opacity .3s;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(60% 55% at 12% 6%,rgba(0,185,131,.30),transparent 62%),
+    radial-gradient(48% 42% at 88% 4%,rgba(255,107,69,.24),transparent 66%),
+    radial-gradient(55% 48% at 82% 88%,rgba(124,106,239,.24),transparent 68%),
+    radial-gradient(50% 42% at 16% 92%,rgba(0,207,148,.20),transparent 68%)}
+#grassBG .bg-grid{position:absolute;inset:-2px;
+  background-image:linear-gradient(to right,rgba(0,185,131,.14) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,185,131,.14) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(ellipse 78% 68% at 50% 42%,#000 0%,transparent 78%);
+  animation:bgGridDrift 26s linear infinite}
+@keyframes bgGridDrift{from{background-position:0 0,0 0}to{background-position:46px 46px,46px 46px}}
+#grassBG .bg-blob{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform;opacity:.85}
+#grassBG .bg-blob.b1{width:46vmax;height:46vmax;left:-10vmax;top:-12vmax;background:radial-gradient(circle at 35% 35%,rgba(0,185,131,.55),rgba(0,185,131,0) 68%);animation:blobFloat1 22s ease-in-out infinite alternate}
+#grassBG .bg-blob.b2{width:38vmax;height:38vmax;right:-8vmax;top:-6vmax;background:radial-gradient(circle at 60% 40%,rgba(255,107,69,.45),rgba(255,107,69,0) 66%);animation:blobFloat2 26s ease-in-out infinite alternate}
+#grassBG .bg-blob.b3{width:44vmax;height:44vmax;right:12vmax;bottom:-18vmax;background:radial-gradient(circle at 45% 55%,rgba(124,106,239,.45),rgba(124,106,239,0) 66%);animation:blobFloat3 30s ease-in-out infinite alternate}
+@keyframes blobFloat1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,5vmax,0) scale(1.12)}}
+@keyframes blobFloat2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-5vmax,7vmax,0) scale(.92)}}
+@keyframes blobFloat3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-7vmax,-4vmax,0) scale(1.1)}}
+#grassBG .bg-ring{position:absolute;right:5vmax;top:12vmax;width:38vmax;height:38vmax;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(0,185,131,.26) 70deg,transparent 150deg,rgba(255,107,69,.22) 230deg,transparent 320deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 62%,#000 64%,#000 66%,transparent 68%);
+  mask-image:radial-gradient(circle,transparent 62%,#000 64%,#000 66%,transparent 68%);
+  animation:ringSpin 40s linear infinite;opacity:.85}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+#grassBG .bg-beam{position:absolute;left:-20%;top:6%;width:60%;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(0,185,131,.6),rgba(255,107,69,.5),transparent);
+  filter:blur(1px);animation:beamSweep 14s linear infinite}
+@keyframes beamSweep{0%{top:6%;transform:translateX(0);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{top:92%;transform:translateX(70vw);opacity:0}}
+#grassBG .bg-dots{position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(0,185,131,.5) 1px,transparent 1.4px),radial-gradient(rgba(255,107,69,.4) 1px,transparent 1.4px),radial-gradient(rgba(124,106,239,.4) 1px,transparent 1.4px);
+  background-size:160px 160px,230px 230px,310px 310px;background-position:0 0,60px 90px,140px 30px;
+  animation:dotsTwinkle 9s ease-in-out infinite alternate}
+@keyframes dotsTwinkle{from{opacity:.22}to{opacity:.62}}
+@media(prefers-reduced-motion:reduce){#grassBG .bg-grid,#grassBG .bg-blob,#grassBG .bg-ring,#grassBG .bg-beam,#grassBG .bg-dots{animation:none}}
 .grass-toggle{position:fixed;left:1.2rem;bottom:1.2rem;z-index:3000;display:flex;align-items:center;gap:.6rem;font-family:var(--font)}
 .grass-toggle .gt-icon{width:34px;height:34px;border:none;border-radius:50%;background:var(--glass-bg-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-bdr);color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;box-shadow:var(--glass-sh);flex-shrink:0}
 .grass-toggle .gt-icon:hover{background:var(--ac);color:#fff;transform:scale(1.08)}
@@ -448,7 +483,7 @@ a:hover{color:var(--ac-h);text-decoration:underline}
 #sideTools{display:none}
 /* 移动端优化：仅 <600px 生效，桌面不受影响 */
 @media(max-width:600px){
-  #grassBG{opacity:.2}
+  #grassBG{opacity:.3}
   #sideTools{display:block}
   .grass-toggle .gt-icon{width:30px;height:30px;font-size:.9rem}
   .grass-toggle .gt-panel{padding:.42rem .7rem}
@@ -464,14 +499,22 @@ a:hover{color:var(--ac-h);text-decoration:underline}
 
 <div id="progress"></div>
 
-<!-- ═══ 草地背景层（透明可调） ═══ -->
-<div id="grassBG"></div>
+<!-- ═══ 纯 CSS 科技渐变背景层（不用图片，透明度可调） ═══ -->
+<div id="grassBG" aria-hidden="true">
+  <i class="bg-grid"></i>
+  <i class="bg-blob b1"></i>
+  <i class="bg-blob b2"></i>
+  <i class="bg-blob b3"></i>
+  <i class="bg-ring"></i>
+  <i class="bg-beam"></i>
+  <i class="bg-dots"></i>
+</div>
 <div class="grass-toggle" id="grassToggle">
-  <button class="gt-icon" onclick="toggleGrassPanel()" title="草地背景透明度">🌄</button>
+  <button class="gt-icon" onclick="toggleGrassPanel()" title="背景透明度">🌄</button>
   <div class="gt-panel">
     <span class="gt-label">背景</span>
-    <input type="range" id="grassRange" min="0" max="100" value="35" oninput="setGrass(this.value)">
-    <span class="gt-val" id="grassVal">35%</span>
+    <input type="range" id="grassRange" min="0" max="100" value="45" oninput="setGrass(this.value)">
+    <span class="gt-val" id="grassVal">45%</span>
   </div>
 </div>
 
@@ -481,7 +524,7 @@ a:hover{color:var(--ac-h);text-decoration:underline}
     <a class="nav-app-btn" href="/downloads/yadong-blog-app.apk" title="下载安卓 APP" style="display:inline-flex;align-items:center;gap:.3rem;background:linear-gradient(135deg,var(--ac),var(--coral));color:#fff;font-size:.78rem;font-weight:700;padding:.42rem .8rem;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px var(--ac-glow);transition:transform .2s var(--ease)">📱 下载APP</a>
     <a href="/tools/job-tracker.html" title="求职追踪" style="display:inline-flex;align-items:center;gap:.3rem;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;font-size:.78rem;font-weight:700;padding:.42rem .8rem;border-radius:20px;text-decoration:none;box-shadow:0 2px 10px var(--ac-glow);transition:transform .2s var(--ease)">🎯 求职追踪</a>
     <button class="nav-copy-btn" onclick="navigator.clipboard.writeText('https://yadongw118.dpdns.org').then(()=>{var t=document.createElement('span');t.textContent='✅ 已复制!';t.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);background:var(--ac);color:#0a0a0f;padding:8px 20px;border-radius:20px;font-size:.85rem;z-index:9999;pointer-events:none;font-weight:600';document.body.appendChild(t);setTimeout(()=>t.remove(),2000)})">📋 复制网址</button>
-    <button onclick="location.reload()" title="刷新" style="font-size:.75rem">🔄 刷新</button>
+    <button onclick="refreshPage()" title="刷新" style="font-size:.75rem">🔄 刷新</button>
     <button onclick="clearCache()" title="清理缓存" style="font-size:.75rem;color:#f55">🗑️ 清缓存</button>
     <button class="menu-btn" onclick="toggleSide()" title="菜单">☰</button>
     <button onclick="toggleColl()" title="合集分类" style="font-size:.85rem">🗂️ 合集分类</button>
@@ -535,7 +578,7 @@ a:hover{color:var(--ac-h);text-decoration:underline}
         <h4>🔧 快捷工具</h4>
         <div class="side-links">
           <a class="side-link" style="cursor:pointer" onclick="navigator.clipboard.writeText('https://yadongw118.dpdns.org').then(()=>{var t=document.createElement('span');t.textContent='✅ 已复制!';t.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);background:var(--ac);color:#0a0a0f;padding:8px 20px;border-radius:20px;font-size:.85rem;z-index:9999;pointer-events:none;font-weight:600';document.body.appendChild(t);setTimeout(()=>t.remove(),2000)})">📋 复制网址</a>
-          <a class="side-link" style="cursor:pointer" onclick="location.reload()">🔄 刷新</a>
+          <a class="side-link" style="cursor:pointer" onclick="refreshPage()">🔄 刷新</a>
           <a class="side-link" style="cursor:pointer;color:#f55" onclick="clearCache()">🗑️ 清缓存</a>
         </div>
       </div>
@@ -580,8 +623,9 @@ a:hover{color:var(--ac-h);text-decoration:underline}
 <script>
 // ===== 数据 =====
 // ===== ARTICLES_START =====
-const articles=[{"id":1,"title":"安卓装机清单：6 款免费开源的小众 App，用了就回不去","date":"2026-12-26","tags":["安卓","软件推荐","开源","效率工具","App"],"summary":"手机上广告越来越多，我索性换了一套「开源 + 无广告 + 本地优先」的方案：Olib 看书、Jotsy 和 June 写日记、LocalSend 传文件、MusicFree 听歌、Goodtime 专注。6 款全部免费开源，每款附官网下载地址和真实界面截图。","image":"","audio":"","collection":"安卓软件"},{"id":2,"title":"我把灵动岛搬到了 Windows：fly-island 三周使用记，顺手给它挂上学生代金券","date":"2026-12-26","tags":["灵动岛","fly-island","Windows","效率工具","开源","Hermes"],"summary":"12 月 4 日装上的 fly-island，现在是我开机自启列表里唯一一个不干活也愿意留着的小东西。这篇写清楚它是什么、我每天真正在用的功能、接 Hermes 时踩的窗口聚焦坑，以及它顶部那排额度环怎么从 WANTOKEN 700 折腾成 CNY 288.46。","image":"","audio":"","collection":"电脑优化"},{"id":3,"title":"阿里云学生券 300 元：我怎么选套餐，以及那些报错是怎么来的","date":"2026-12-26","tags":["阿里云","学生优惠","AI工具","踩坑"],"summary":"在 DeepSeek 开放平台累计烧掉 252 块、余额扣到 -0.01 之后，我转头去领了阿里云云工开物的 300 元学生抵扣金。钱是白来的，规则不是——这篇讲清楚为什么不能买 Token Plan、Coding Plan 的 Key 为什么会突然被拒，以及我撞过的那些报错分别是什么原因。","image":"","audio":"","collection":""},{"id":4,"title":"不装网盘客户端也能下载：解析直链的两个方案（在线解析 vs 油猴脚本）","date":"2026-10-24T15:45:00Z","tags":["百度网盘","直链解析","篡改猴","油猴脚本","网盘下载","IDM"],"summary":"不想为了下一个文件装一整套百度网盘客户端？两条路：零安装的网页在线解析，和篡改猴脚本「网盘直链下载助手」。前者临时救急，后者长期好用。附安装步骤、cURL/IDM/Aria2 用法、对比表和踩坑清单。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":5,"title":"不会剪辑的我，用 AI 把一首歌写成了 MV","date":"2026-10-24","tags":["AI","代码视频","Remotion","音乐","视频制作"],"summary":"6875 帧、3 分 49 秒、一夜渲完。但真正花时间的不是写代码，而是把成片拆成一帧一帧去核对——AI 的代码没问题，AI 的「总结」才是最容易骗人的部分。","image":"","audio":"","collection":""},{"id":6,"title":"考研考公歌曲（持续更新）","date":"2026-09-17T22:10:00Z","tags":["音乐","歌单","考研","考公","备考"],"summary":"备考路上循环的歌单，会一直更新。这次收录 5 首：农航《南宁故事 (DJ佐罗版伴奏)》、DJ栀子花《最初的记忆2.0》、19 分钟电音串烧、水墨流苏《攻心 (Burn Your Heart)》、泽国同学《八千里路明月照 (戏腔版)》。文章右上角新增「🔁 连播」按钮，一键把本文所有歌连着放完，不用手动切歌。","image":"","audio":"","collection":"音乐"},{"id":7,"title":"把 5 个网盘挂成一个本地 Z 盘：AList 部署全记录（含 12 个坑与反思）","date":"2026-09-17","tags":["AList","网盘","rclone","Windows","自建服务","踩坑记录"],"summary":"用 AList 把百度网盘、两个夸克账号、中国移动云盘、电信天翼云盘聚合成一个站点，再通过 rclone + WinFsp 挂成本地 Z 盘，开机自动挂载、崩溃自动重启。这篇文章完整记录了从服务化、挂载、测速到排查的全过程，并总结了 12 个真实踩过的坑（含一次触发百度风控的事故）和几条方法论反思。","image":"","audio":"","collection":"自建服务"},{"id":8,"title":"求职自动化全流程：AI 简历流水线 + 投递追踪看板","date":"2026-08-30T23:55:00Z","tags":["AI","求职","自动化","工具","效率"],"summary":"从 AI 生成定制简历，到一键登记投递记录、跟踪笔试面试状态，再到统计复盘——我用一个 Python 流水线 + 一个单文件网页应用，把求职这件事做成了全自动化闭环。这篇文章完整记录这套流程的设计思路、技术选型和踩坑经验。","image":"","audio":"","collection":""},{"id":9,"title":"《形同陌路》：我的第一首 AI 创作歌曲 🎵","date":"2026-08-18T21:35:00Z","tags":["音乐","AI","原创","生活"],"summary":"用 AI 做了人生第一首歌《形同陌路》。前面是我自己写的所思所想，后面是 AI 帮我润色的可唱版本。也想聊聊体验：AI 编曲很强，但曲子里缺情感，像工厂里的复制品——纯娱乐性质，不盈利，交流学习，求轻点喷。","image":"","audio":"","collection":"音乐"},{"id":10,"title":"新歌入列：最近循环的 5 首歌 🎵","date":"2026-08-15T20:50:00Z","tags":["音乐","生活","歌单"],"summary":"歌单更新！这次收录 5 首最近一直在循环的歌：从中文说唱的《周旋》《BINGBIAN病变》，到俄语抒情《Баллада》，再到温柔治愈的《静音恋人》《八千里路明月照》。每首都嵌了播放器，点开即听。","image":"","audio":"","collection":"音乐"},{"id":11,"title":"篡改猴（Tampermonkey）安装教程：Edge 浏览器图文版","date":"2026-08-14T06:00:00Z","tags":["篡改猴","Tampermonkey","浏览器扩展","教程","Edge"],"summary":"篡改猴（Tampermonkey）是最流行的用户脚本管理器，可以个性化修改网页、屏蔽广告、跳过会员验证、辅助刷课。本文用图文一步步教你如何在 Edge 浏览器上安装篡改猴并获取第一个脚本。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":12,"title":"用篡改猴刷网课：学习通视频+刷题脚本实测分享","date":"2026-08-14T05:00:00Z","tags":["篡改猴","网课","脚本","学习通","效率"],"summary":"两个亲测可用的网课脚本：一个刷视频（学习通网课助手），一个刷题（做题助手）。附使用注意事项——建议只开一倍速，别开多窗口，避免被后台判定刷课行为。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":13,"title":"篡改猴免费观看在线电影电视剧：VIP 视频解析脚本实测","date":"2026-08-14T04:00:00Z","tags":["篡改猴","在线影视","脚本","VIP视频","教程"],"summary":"用篡改猴的 VIP 视频解析脚本，在网页版腾讯、爱奇艺、优酷不用登录就能直接看付费视频。附实测体验：多个解析源可选，但画质固定、略有卡顿，需关闭原窗口观看。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":14,"title":"干净卸载软件：卸载工具+追踪安装防流氓软件教程","date":"2026-08-14T03:00:00Z","tags":["卸载软件","Windows","教程","系统清理"],"summary":"用卸载工具干净卸载软件，重点是『追踪安装』功能——记录软件安装的每一个文件，遇到流氓软件时强制删除也能删干净。附启动项管理和注册表清理说明。","image":"","audio":"","collection":"电脑优化"},{"id":15,"title":"IDM 下载安装与设置：多线程下载神器入门","date":"2026-08-14T02:00:00Z","tags":["IDM","下载工具","Windows","教程"],"summary":"IDM（Internet Download Manager）通过多线程技术接管浏览器下载，在不改变网速的前提下极大提升下载速度。本文分享绿色中文版的安装设置流程，以及浏览器接管、下载位置配置等要点。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":16,"title":"Win11 有效关闭广告和增加浏览速度（系统+浏览器+软件三管齐下）","date":"2026-08-14T01:00:00Z","tags":["Win11","关闭广告","系统优化","浏览器","360"],"summary":"Win11 广告明显比之前的系统多，拖慢了运行速度和网速。本文从系统设置、浏览器广告去除、应用软件广告去除三个方面，手把手教你有效关闭广告、提升浏览速度。","image":"","audio":"","collection":"电脑优化"},{"id":17,"title":"我用 Trae 一个月，它成了我日常 AI 的首选","date":"2026-08-14","tags":["Trae","AI工具","使用体验","效率"],"summary":"从豆包到 Cursor，再到 Claude Code——折腾了一圈之后，我发现轻量好用的 Trae 反而更适合大多数日常场景。","image":"","audio":"","collection":""},{"id":18,"title":"网盘限速的终极解法：LinkSwift + IDM，不装客户端也能全速下载","date":"2026-08-14","tags":["LinkSwift","IDM","网盘","油猴脚本","下载工具","效率"],"summary":"一个脚本搞定九大网盘直链获取，不用装任何客户端，配合 IDM 多线程拉满带宽——这是我用了两年的下载终极方案。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":19,"title":"博客软件大全：18 款常用软件合集分享","date":"2026-08-14T00:00:00Z","tags":["软件合集","工具推荐","网盘资源","装机必备"],"summary":"网盘『博客软件大全』文件夹里的 18 款软件合集，覆盖下载加速、PDF 处理、系统维护、激活部署、开发设计、游戏与移动应用 7 大类，每款附版本号和官方下载链接，文末有网盘地址。","image":"","audio":"","collection":"电脑优化"},{"id":20,"title":"头像连连看——朋友局小游戏","date":"2026-08-05","tags":["游戏","JavaScript","连连看","前端","互动"],"summary":"用朋友头像做的连连看，打开文章就能玩","image":"","audio":"","collection":"网页交互"},{"id":21,"title":"Win11Debloat 完全指南：三种方案彻底清理 Windows 臃肿","date":"2026-07-19","tags":["Windows","优化","开源工具","系统清理"],"summary":"Win11Debloat 是一个开源 Windows 清理脚本，能一键删除系统预装臃肿应用、关闭遥测、优化界面。本文提供三种方案——保守、中等、完整，适合不同需求的用户，附完整代码与小白教程。","image":"","audio":"","collection":"电脑优化"},{"id":22,"title":"我做了个国际空间站实时追踪系统——3D地球+8颗卫星","date":"2026-06-20","tags":["Three.js","WebGL","卫星追踪","3D","前端","ISS"],"summary":"🌍 灵感来源\n\n每次晚上抬头看到星空，总会想：此时此刻，国际空间站正在地球的哪个角落？那些以 27,600 km/h 速度绕地飞行的宇航员，此刻在做什么？\n\n于是我决定做一个实时 3D...","image":"","audio":"","collection":"网页交互"},{"id":23,"title":"用AI做PPT踩的坑：从手写COM自动化到复用Skill组件库","date":"2026-06-19","tags":["AI","PPT","PowerPoint","COM自动化","Hermes","复盘"],"summary":"一次真实的AI辅助PPT制作复盘——期望、妥协、技术选型与最终交付。用AI做16页经济分析PPT，踩了调研超时、对齐bug、重复造轮子、import失败四个坑。","image":"","audio":"","collection":""},{"id":24,"title":"Hermes Agent Windows 安装指南：从踩坑到跑通的完整记录","date":"2026-06-12","tags":["Hermes","Windows","AI Agent","安装教程","Python"],"summary":"记录在 Windows 11 上安装 Hermes Agent 的全过程，包括前置条件、Python 版本踩坑、环境变量配置、Web UI 搭建，以及实际使用中的问题解决方案。","image":"","audio":"","collection":""},{"id":25,"title":"我做了一个手势控制的3D星系——不用装任何插件","date":"2026-05-28","tags":["Three.js","MediaPipe","WebGL","3D","手势交互","前端"],"summary":"用Three.js + MediaPipe在浏览器里实现手势控制的粒子星系，11种形态、双手交互，打开网页就能玩","image":"","audio":"","collection":"网页交互"},{"id":26,"title":"王者荣耀：一台精密的行为工程机器","date":"2026-05-27T22:00:00","tags":["心理学","游戏设计","王者荣耀","产品分析"],"summary":"从斯金纳箱到沉没成本，从ELO匹配到社交绑定——用心理学手术刀解剖国民手游的每一个上瘾机制。","image":"","audio":"","collection":""},{"id":27,"title":"小米MiMo降价风暴：百亿计划收官，Token价格对标DeepSeek","date":"2026-05-27","tags":["AI","小米","MiMo","DeepSeek","API","大模型"],"summary":"小米MiMo百亿激励计划圆满收官，Token价格大幅下调对标DeepSeek，110亿额度重置，多模态+1M上下文，开发者迎来最佳时机","image":"","audio":"","collection":""},{"id":28,"title":"收藏夹大公开：20 个超实用的免费网站工具","date":"2026-05-26","tags":["工具推荐","免费资源","效率","收藏夹"],"summary":"从 PDF 处理到论文下载，从格式转换到 AI 大模型——这 20 个免费网站每个都值得放进书签栏。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":29,"title":"宇宙十大终极思想实验：从忒修斯之船到玻尔兹曼大脑","date":"2026-05-25","tags":["思想实验","哲学","物理学","认知科学","量子力学","科普"],"summary":"探索认知、逻辑与宇宙本质的极限——从忒修斯之船到玻尔兹曼大脑，十大改变人类思考方式的思想实验深度解读。","image":"","audio":"","collection":""},{"id":30,"title":"🎂 生日快乐！","date":"2026-05-25","tags":["生日","生活"],"summary":"一岁一礼，一寸欢喜。送给自己的生日祝福页面，愿你眼里有光，心中有爱。","image":"","audio":"","collection":""},{"id":31,"title":"时代的风口：Token 中转，一门被低估的生意","date":"2026-05-21","tags":["Token中转","AI Agent","大模型","AI","创业思考"],"summary":"每天烧掉几万 Token 的时候我发现了一件事——模型厂商在卖 Token，开发者在买 Token，中间的流通环节却像一座乱糟糟的菜市场。这门生意，有人已经赚到钱了。","image":"","audio":"","collection":""},{"id":32,"title":"从 OpenClaw 到 Hermes：一个普通人的 AI Agent 进化之路","date":"2026-05-20","tags":["Hermes","OpenClaw","AI Agent","大模型","DeepSeek","小米","NVIDIA","自建工具链"],"summary":"一亿九千万 Token 烧完之后，我决定亲手给 AI 搭一套满配工具箱——从 OpenClaw 到 Hermes 的转型实录","image":"","audio":"","collection":""},{"id":33,"title":"最近在听的歌 —— 一份私藏歌单 🎵","date":"2026-05-19","tags":["音乐","生活","音乐"],"summary":"整理了最近常听的几首歌，从华语到欧美、从流行到R&amp;B，每一首都有自己的故事。文章里嵌入了播放器，点击即可收听。","image":"","audio":"","collection":"音乐"},{"id":34,"title":"你看到的，未必是真相","date":"2026-05-19","tags":["思考","流媒体","幸存者偏差","社会观察"],"summary":"流媒体时代，关于「幸存者视角」的沉思","image":"","audio":"","collection":""},{"id":35,"title":"AI生成的手账：春日樱花漫步","date":"2026-05-19","tags":["手账","AI","生活"],"summary":"用AI为照片添加手绘风注解，记录美好的春日时光","image":"","audio":"","collection":""},{"id":36,"title":"自动部署测试文章","date":"2026-05-18","tags":["测试","部署"],"summary":"测试 GitHub Actions 自动部署到 Cloudflare Pages","image":"","audio":"","collection":""},{"id":37,"title":"从历史分工到现代对立：两性议题的深层溯源","date":"2026-05-18","tags":["性别研究","社会观察","进化心理学"],"summary":"最近，知乎上一篇关于“计算机考试插排分配”的讨论再次点燃了两性话题的争论。表面上，这只是一个插排分配的琐事，但其背后折射出的男女思维差异、信任程度与群体互动逻辑，远比事件本身复杂得多。","image":"","audio":"","collection":""},{"id":38,"title":"疲惫的一天","date":"2026-05-17","tags":["生活","随笔"],"summary":"记录这疲惫但充实的一天","image":"","audio":"","collection":""},{"id":39,"title":"我的AI工具折腾之路","date":"2026-05-17","tags":["AI","技术","工具"],"summary":"从云端API到本地部署，我的AI工具使用体验与思考","image":"","audio":"","collection":""},{"id":40,"title":"OpenClaw 使用后感：从踩坑到真香，一个普通人的 AI Agent 之旅","date":"2026-05-16","tags":["OpenClaw","AI Agent","大模型","DeepSeek","个人博客","Cloudflare","GitHub Pages","AI"],"summary":"从第一次满怀期待却铩羽而归，到如今将它作为日常生产力工具——聊聊我与 OpenClaw 的真实故事","image":"","audio":"","collection":""}];
-const slugMap={"安卓装机清单：6 款免费开源的小众 App，用了就回不去":"001dc1dd","我把灵动岛搬到了 Windows：fly-island 三周使用记，顺手给它挂上学生代金券":"10aac10f","阿里云学生券 300 元：我怎么选套餐，以及那些报错是怎么来的":"54793d7b","不装网盘客户端也能下载：解析直链的两个方案（在线解析 vs 油猴脚本）":"6d99e305","不会剪辑的我，用 AI 把一首歌写成了 MV":"f0e05f8b","考研考公歌曲（持续更新）":"a4de1ec7","把 5 个网盘挂成一个本地 Z 盘：AList 部署全记录（含 12 个坑与反思）":"7b8b13b6","求职自动化全流程：AI 简历流水线 + 投递追踪看板":"c53b044d","《形同陌路》：我的第一首 AI 创作歌曲 🎵":"400b9f15","新歌入列：最近循环的 5 首歌 🎵":"2c497f76","篡改猴（Tampermonkey）安装教程：Edge 浏览器图文版":"77778040","用篡改猴刷网课：学习通视频+刷题脚本实测分享":"5d2aefe6","篡改猴免费观看在线电影电视剧：VIP 视频解析脚本实测":"565afac6","干净卸载软件：卸载工具+追踪安装防流氓软件教程":"d1799ca0","IDM 下载安装与设置：多线程下载神器入门":"da443dd4","Win11 有效关闭广告和增加浏览速度（系统+浏览器+软件三管齐下）":"cf3f6be7","我用 Trae 一个月，它成了我日常 AI 的首选":"dd394dad","网盘限速的终极解法：LinkSwift + IDM，不装客户端也能全速下载":"21adfc8c","博客软件大全：18 款常用软件合集分享":"acc96abf","头像连连看——朋友局小游戏":"a896f800","Win11Debloat 完全指南：三种方案彻底清理 Windows 臃肿":"c02e8890","我做了个国际空间站实时追踪系统——3D地球+8颗卫星":"4ecfbf26","用AI做PPT踩的坑：从手写COM自动化到复用Skill组件库":"471fbcfe","Hermes Agent Windows 安装指南：从踩坑到跑通的完整记录":"8cf4fff9","我做了一个手势控制的3D星系——不用装任何插件":"0a09f680","王者荣耀：一台精密的行为工程机器":"a1eb57a1","小米MiMo降价风暴：百亿计划收官，Token价格对标DeepSeek":"27442193","收藏夹大公开：20 个超实用的免费网站工具":"b226a758","宇宙十大终极思想实验：从忒修斯之船到玻尔兹曼大脑":"efc7bf68","🎂 生日快乐！":"a2f9fef0","时代的风口：Token 中转，一门被低估的生意":"e2aeb68e","从 OpenClaw 到 Hermes：一个普通人的 AI Agent 进化之路":"9948ca26","最近在听的歌 —— 一份私藏歌单 🎵":"d5ef3c22","你看到的，未必是真相":"53d3fd92","AI生成的手账：春日樱花漫步":"a144e747","自动部署测试文章":"88d2f7af","从历史分工到现代对立：两性议题的深层溯源":"6f119e9b","疲惫的一天":"c87302f1","我的AI工具折腾之路":"67f1af19","OpenClaw 使用后感：从踩坑到真香，一个普通人的 AI Agent 之旅":"12a0b0a5"};
+let META_VERSION="ffd6d23e57";
+let articles=[{"id":1,"title":"安卓装机清单：6 款免费开源的小众 App，用了就回不去","date":"2026-12-26T22:18+08:00","tags":["安卓","软件推荐","开源","效率工具","App"],"summary":"手机上广告越来越多，我索性换了一套「开源 + 无广告 + 本地优先」的方案：Olib 看书、Jotsy 和 June 写日记、LocalSend 传文件、MusicFree 听歌、Goodtime 专注。6 款全部免费开源，每款附官网下载地址和真实界面截图。","image":"","audio":"","collection":"安卓软件"},{"id":2,"title":"我把灵动岛搬到了 Windows：fly-island 三周使用记，顺手给它挂上学生代金券","date":"2026-12-26T21:28+08:00","tags":["灵动岛","fly-island","Windows","效率工具","开源","Hermes"],"summary":"12 月 4 日装上的 fly-island，现在是我开机自启列表里唯一一个不干活也愿意留着的小东西。这篇写清楚它是什么、我每天真正在用的功能、接 Hermes 时踩的窗口聚焦坑，以及它顶部那排额度环怎么从 WANTOKEN 700 折腾成 CNY 288.46。","image":"","audio":"","collection":"电脑优化"},{"id":3,"title":"阿里云学生券 300 元：我怎么选套餐，以及那些报错是怎么来的","date":"2026-12-26T21:22+08:00","tags":["阿里云","学生优惠","AI工具","踩坑"],"summary":"在 DeepSeek 开放平台累计烧掉 252 块、余额扣到 -0.01 之后，我转头去领了阿里云云工开物的 300 元学生抵扣金。钱是白来的，规则不是——这篇讲清楚为什么不能买 Token Plan、Coding Plan 的 Key 为什么会突然被拒，以及我撞过的那些报错分别是什么原因。","image":"","audio":"","collection":""},{"id":4,"title":"不会剪辑的我，用 AI 把一首歌写成了 MV","date":"2026-10-24T23:47+08:00","tags":["AI","代码视频","Remotion","音乐","视频制作"],"summary":"6875 帧、3 分 49 秒、一夜渲完。但真正花时间的不是写代码，而是把成片拆成一帧一帧去核对——AI 的代码没问题，AI 的「总结」才是最容易骗人的部分。","image":"","audio":"","collection":""},{"id":5,"title":"不装网盘客户端也能下载：解析直链的两个方案（在线解析 vs 油猴脚本）","date":"2026-10-24T23:45+08:00","tags":["百度网盘","直链解析","篡改猴","油猴脚本","网盘下载","IDM"],"summary":"不想为了下一个文件装一整套百度网盘客户端？两条路：零安装的网页在线解析，和篡改猴脚本「网盘直链下载助手」。前者临时救急，后者长期好用。附安装步骤、cURL/IDM/Aria2 用法、对比表和踩坑清单。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":6,"title":"把 5 个网盘挂成一个本地 Z 盘：AList 部署全记录（含 12 个坑与反思）","date":"2026-09-17T21:57+08:00","tags":["AList","网盘","rclone","Windows","自建服务","踩坑记录"],"summary":"用 AList 把百度网盘、两个夸克账号、中国移动云盘、电信天翼云盘聚合成一个站点，再通过 rclone + WinFsp 挂成本地 Z 盘，开机自动挂载、崩溃自动重启。这篇文章完整记录了从服务化、挂载、测速到排查的全过程，并总结了 12 个真实踩过的坑（含一次触发百度风控的事故）和几条方法论反思。","image":"","audio":"","collection":"自建服务"},{"id":7,"title":"考研考公歌曲（持续更新）","date":"2026-09-17T06:10+08:00","tags":["音乐","歌单","考研","考公","备考"],"summary":"备考路上循环的歌单，会一直更新。这次收录 5 首：农航《南宁故事 (DJ佐罗版伴奏)》、DJ栀子花《最初的记忆2.0》、19 分钟电音串烧、水墨流苏《攻心 (Burn Your Heart)》、泽国同学《八千里路明月照 (戏腔版)》。文章右上角新增「🔁 连播」按钮，一键把本文所有歌连着放完，不用手动切歌。","image":"","audio":"","collection":"音乐"},{"id":8,"title":"求职自动化全流程：AI 简历流水线 + 投递追踪看板","date":"2026-08-30T07:55+08:00","tags":["AI","求职","自动化","工具","效率"],"summary":"从 AI 生成定制简历，到一键登记投递记录、跟踪笔试面试状态，再到统计复盘——我用一个 Python 流水线 + 一个单文件网页应用，把求职这件事做成了全自动化闭环。这篇文章完整记录这套流程的设计思路、技术选型和踩坑经验。","image":"","audio":"","collection":""},{"id":9,"title":"《形同陌路》：我的第一首 AI 创作歌曲 🎵","date":"2026-08-18T05:35+08:00","tags":["音乐","AI","原创","生活"],"summary":"用 AI 做了人生第一首歌《形同陌路》。前面是我自己写的所思所想，后面是 AI 帮我润色的可唱版本。也想聊聊体验：AI 编曲很强，但曲子里缺情感，像工厂里的复制品——纯娱乐性质，不盈利，交流学习，求轻点喷。","image":"","audio":"","collection":"音乐"},{"id":10,"title":"新歌入列：最近循环的 5 首歌 🎵","date":"2026-08-15T04:50+08:00","tags":["音乐","生活","歌单"],"summary":"歌单更新！这次收录 5 首最近一直在循环的歌：从中文说唱的《周旋》《BINGBIAN病变》，到俄语抒情《Баллада》，再到温柔治愈的《静音恋人》《八千里路明月照》。每首都嵌了播放器，点开即听。","image":"","audio":"","collection":"音乐"},{"id":11,"title":"我用 Trae 一个月，它成了我日常 AI 的首选","date":"2026-08-14T22:39+08:00","tags":["Trae","AI工具","使用体验","效率"],"summary":"从豆包到 Cursor，再到 Claude Code——折腾了一圈之后，我发现轻量好用的 Trae 反而更适合大多数日常场景。","image":"","audio":"","collection":""},{"id":12,"title":"网盘限速的终极解法：LinkSwift + IDM，不装客户端也能全速下载","date":"2026-08-14T22:24+08:00","tags":["LinkSwift","IDM","网盘","油猴脚本","下载工具","效率"],"summary":"一个脚本搞定九大网盘直链获取，不用装任何客户端，配合 IDM 多线程拉满带宽——这是我用了两年的下载终极方案。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":13,"title":"篡改猴（Tampermonkey）安装教程：Edge 浏览器图文版","date":"2026-08-14T14:00+08:00","tags":["篡改猴","Tampermonkey","浏览器扩展","教程","Edge"],"summary":"篡改猴（Tampermonkey）是最流行的用户脚本管理器，可以个性化修改网页、屏蔽广告、跳过会员验证、辅助刷课。本文用图文一步步教你如何在 Edge 浏览器上安装篡改猴并获取第一个脚本。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":14,"title":"用篡改猴刷网课：学习通视频+刷题脚本实测分享","date":"2026-08-14T13:00+08:00","tags":["篡改猴","网课","脚本","学习通","效率"],"summary":"两个亲测可用的网课脚本：一个刷视频（学习通网课助手），一个刷题（做题助手）。附使用注意事项——建议只开一倍速，别开多窗口，避免被后台判定刷课行为。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":15,"title":"篡改猴免费观看在线电影电视剧：VIP 视频解析脚本实测","date":"2026-08-14T12:00+08:00","tags":["篡改猴","在线影视","脚本","VIP视频","教程"],"summary":"用篡改猴的 VIP 视频解析脚本，在网页版腾讯、爱奇艺、优酷不用登录就能直接看付费视频。附实测体验：多个解析源可选，但画质固定、略有卡顿，需关闭原窗口观看。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":16,"title":"干净卸载软件：卸载工具+追踪安装防流氓软件教程","date":"2026-08-14T11:00+08:00","tags":["卸载软件","Windows","教程","系统清理"],"summary":"用卸载工具干净卸载软件，重点是『追踪安装』功能——记录软件安装的每一个文件，遇到流氓软件时强制删除也能删干净。附启动项管理和注册表清理说明。","image":"","audio":"","collection":"电脑优化"},{"id":17,"title":"IDM 下载安装与设置：多线程下载神器入门","date":"2026-08-14T10:00+08:00","tags":["IDM","下载工具","Windows","教程"],"summary":"IDM（Internet Download Manager）通过多线程技术接管浏览器下载，在不改变网速的前提下极大提升下载速度。本文分享绿色中文版的安装设置流程，以及浏览器接管、下载位置配置等要点。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":18,"title":"Win11 有效关闭广告和增加浏览速度（系统+浏览器+软件三管齐下）","date":"2026-08-14T09:00+08:00","tags":["Win11","关闭广告","系统优化","浏览器","360"],"summary":"Win11 广告明显比之前的系统多，拖慢了运行速度和网速。本文从系统设置、浏览器广告去除、应用软件广告去除三个方面，手把手教你有效关闭广告、提升浏览速度。","image":"","audio":"","collection":"电脑优化"},{"id":19,"title":"博客软件大全：18 款常用软件合集分享","date":"2026-08-14T08:00+08:00","tags":["软件合集","工具推荐","网盘资源","装机必备"],"summary":"网盘『博客软件大全』文件夹里的 18 款软件合集，覆盖下载加速、PDF 处理、系统维护、激活部署、开发设计、游戏与移动应用 7 大类，每款附版本号和官方下载链接，文末有网盘地址。","image":"","audio":"","collection":"电脑优化"},{"id":20,"title":"头像连连看——朋友局小游戏","date":"2026-08-05T22:31+08:00","tags":["游戏","JavaScript","连连看","前端","互动"],"summary":"用朋友头像做的连连看，打开文章就能玩","image":"","audio":"","collection":"网页交互"},{"id":21,"title":"Win11Debloat 完全指南：三种方案彻底清理 Windows 臃肿","date":"2026-07-19T22:58+08:00","tags":["Windows","优化","开源工具","系统清理"],"summary":"Win11Debloat 是一个开源 Windows 清理脚本，能一键删除系统预装臃肿应用、关闭遥测、优化界面。本文提供三种方案——保守、中等、完整，适合不同需求的用户，附完整代码与小白教程。","image":"","audio":"","collection":"电脑优化"},{"id":22,"title":"我做了个国际空间站实时追踪系统——3D地球+8颗卫星","date":"2026-06-20T15:13+08:00","tags":["Three.js","WebGL","卫星追踪","3D","前端","ISS"],"summary":"🌍 灵感来源\n\n每次晚上抬头看到星空，总会想：此时此刻，国际空间站正在地球的哪个角落？那些以 27,600 km/h 速度绕地飞行的宇航员，此刻在做什么？\n\n于是我决定做一个实时 3D...","image":"","audio":"","collection":"网页交互"},{"id":23,"title":"用AI做PPT踩的坑：从手写COM自动化到复用Skill组件库","date":"2026-06-19T13:10+08:00","tags":["AI","PPT","PowerPoint","COM自动化","Hermes","复盘"],"summary":"一次真实的AI辅助PPT制作复盘——期望、妥协、技术选型与最终交付。用AI做16页经济分析PPT，踩了调研超时、对齐bug、重复造轮子、import失败四个坑。","image":"","audio":"","collection":""},{"id":24,"title":"Hermes Agent Windows 安装指南：从踩坑到跑通的完整记录","date":"2026-06-12T12:07+08:00","tags":["Hermes","Windows","AI Agent","安装教程","Python"],"summary":"记录在 Windows 11 上安装 Hermes Agent 的全过程，包括前置条件、Python 版本踩坑、环境变量配置、Web UI 搭建，以及实际使用中的问题解决方案。","image":"","audio":"","collection":""},{"id":25,"title":"我做了一个手势控制的3D星系——不用装任何插件","date":"2026-05-28T17:00+08:00","tags":["Three.js","MediaPipe","WebGL","3D","手势交互","前端"],"summary":"用Three.js + MediaPipe在浏览器里实现手势控制的粒子星系，11种形态、双手交互，打开网页就能玩","image":"","audio":"","collection":"网页交互"},{"id":26,"title":"王者荣耀：一台精密的行为工程机器","date":"2026-05-27T22:00+08:00","tags":["心理学","游戏设计","王者荣耀","产品分析"],"summary":"从斯金纳箱到沉没成本，从ELO匹配到社交绑定——用心理学手术刀解剖国民手游的每一个上瘾机制。","image":"","audio":"","collection":""},{"id":27,"title":"小米MiMo降价风暴：百亿计划收官，Token价格对标DeepSeek","date":"2026-05-27T15:42+08:00","tags":["AI","小米","MiMo","DeepSeek","API","大模型"],"summary":"小米MiMo百亿激励计划圆满收官，Token价格大幅下调对标DeepSeek，110亿额度重置，多模态+1M上下文，开发者迎来最佳时机","image":"","audio":"","collection":""},{"id":28,"title":"收藏夹大公开：20 个超实用的免费网站工具","date":"2026-05-26T18:34+08:00","tags":["工具推荐","免费资源","效率","收藏夹"],"summary":"从 PDF 处理到论文下载，从格式转换到 AI 大模型——这 20 个免费网站每个都值得放进书签栏。","image":"","audio":"","collection":"电脑浏览器使用"},{"id":29,"title":"宇宙十大终极思想实验：从忒修斯之船到玻尔兹曼大脑","date":"2026-05-25T23:42+08:00","tags":["思想实验","哲学","物理学","认知科学","量子力学","科普"],"summary":"探索认知、逻辑与宇宙本质的极限——从忒修斯之船到玻尔兹曼大脑，十大改变人类思考方式的思想实验深度解读。","image":"","audio":"","collection":""},{"id":30,"title":"🎂 生日快乐！","date":"2026-05-25T00:07+08:00","tags":["生日","生活"],"summary":"一岁一礼，一寸欢喜。送给自己的生日祝福页面，愿你眼里有光，心中有爱。","image":"","audio":"","collection":""},{"id":31,"title":"时代的风口：Token 中转，一门被低估的生意","date":"2026-05-21T23:55+08:00","tags":["Token中转","AI Agent","大模型","AI","创业思考"],"summary":"每天烧掉几万 Token 的时候我发现了一件事——模型厂商在卖 Token，开发者在买 Token，中间的流通环节却像一座乱糟糟的菜市场。这门生意，有人已经赚到钱了。","image":"","audio":"","collection":""},{"id":32,"title":"从 OpenClaw 到 Hermes：一个普通人的 AI Agent 进化之路","date":"2026-05-20T21:58+08:00","tags":["Hermes","OpenClaw","AI Agent","大模型","DeepSeek","小米","NVIDIA","自建工具链"],"summary":"一亿九千万 Token 烧完之后，我决定亲手给 AI 搭一套满配工具箱——从 OpenClaw 到 Hermes 的转型实录","image":"","audio":"","collection":""},{"id":33,"title":"你看到的，未必是真相","date":"2026-05-19T20:31+08:00","tags":["思考","流媒体","幸存者偏差","社会观察"],"summary":"流媒体时代，关于「幸存者视角」的沉思","image":"","audio":"","collection":""},{"id":34,"title":"AI生成的手账：春日樱花漫步","date":"2026-05-19T19:19+08:00","tags":["手账","AI","生活"],"summary":"用AI为照片添加手绘风注解，记录美好的春日时光","image":"","audio":"","collection":""},{"id":35,"title":"最近在听的歌 —— 一份私藏歌单 🎵","date":"2026-05-19T10:18+08:00","tags":["音乐","生活","音乐"],"summary":"整理了最近常听的几首歌，从华语到欧美、从流行到R&amp;B，每一首都有自己的故事。文章里嵌入了播放器，点击即可收听。","image":"","audio":"","collection":"音乐"},{"id":36,"title":"从历史分工到现代对立：两性议题的深层溯源","date":"2026-05-18T23:30+08:00","tags":["性别研究","社会观察","进化心理学"],"summary":"最近，知乎上一篇关于“计算机考试插排分配”的讨论再次点燃了两性话题的争论。表面上，这只是一个插排分配的琐事，但其背后折射出的男女思维差异、信任程度与群体互动逻辑，远比事件本身复杂得多。","image":"","audio":"","collection":""},{"id":37,"title":"自动部署测试文章","date":"2026-05-18T08:07+08:00","tags":["测试","部署"],"summary":"测试 GitHub Actions 自动部署到 Cloudflare Pages","image":"","audio":"","collection":""},{"id":38,"title":"我的AI工具折腾之路","date":"2026-05-17T23:21+08:00","tags":["AI","技术","工具"],"summary":"从云端API到本地部署，我的AI工具使用体验与思考","image":"","audio":"","collection":""},{"id":39,"title":"疲惫的一天","date":"2026-05-17T00:09+08:00","tags":["生活","随笔"],"summary":"记录这疲惫但充实的一天","image":"","audio":"","collection":""},{"id":40,"title":"OpenClaw 使用后感：从踩坑到真香，一个普通人的 AI Agent 之旅","date":"2026-05-16T18:56+08:00","tags":["OpenClaw","AI Agent","大模型","DeepSeek","个人博客","Cloudflare","GitHub Pages","AI"],"summary":"从第一次满怀期待却铩羽而归，到如今将它作为日常生产力工具——聊聊我与 OpenClaw 的真实故事","image":"","audio":"","collection":""}];
+const slugMap={"安卓装机清单：6 款免费开源的小众 App，用了就回不去":"001dc1dd","我把灵动岛搬到了 Windows：fly-island 三周使用记，顺手给它挂上学生代金券":"10aac10f","阿里云学生券 300 元：我怎么选套餐，以及那些报错是怎么来的":"54793d7b","不会剪辑的我，用 AI 把一首歌写成了 MV":"f0e05f8b","不装网盘客户端也能下载：解析直链的两个方案（在线解析 vs 油猴脚本）":"6d99e305","把 5 个网盘挂成一个本地 Z 盘：AList 部署全记录（含 12 个坑与反思）":"7b8b13b6","考研考公歌曲（持续更新）":"a4de1ec7","求职自动化全流程：AI 简历流水线 + 投递追踪看板":"c53b044d","《形同陌路》：我的第一首 AI 创作歌曲 🎵":"400b9f15","新歌入列：最近循环的 5 首歌 🎵":"2c497f76","我用 Trae 一个月，它成了我日常 AI 的首选":"dd394dad","网盘限速的终极解法：LinkSwift + IDM，不装客户端也能全速下载":"21adfc8c","篡改猴（Tampermonkey）安装教程：Edge 浏览器图文版":"77778040","用篡改猴刷网课：学习通视频+刷题脚本实测分享":"5d2aefe6","篡改猴免费观看在线电影电视剧：VIP 视频解析脚本实测":"565afac6","干净卸载软件：卸载工具+追踪安装防流氓软件教程":"d1799ca0","IDM 下载安装与设置：多线程下载神器入门":"da443dd4","Win11 有效关闭广告和增加浏览速度（系统+浏览器+软件三管齐下）":"cf3f6be7","博客软件大全：18 款常用软件合集分享":"acc96abf","头像连连看——朋友局小游戏":"a896f800","Win11Debloat 完全指南：三种方案彻底清理 Windows 臃肿":"c02e8890","我做了个国际空间站实时追踪系统——3D地球+8颗卫星":"4ecfbf26","用AI做PPT踩的坑：从手写COM自动化到复用Skill组件库":"471fbcfe","Hermes Agent Windows 安装指南：从踩坑到跑通的完整记录":"8cf4fff9","我做了一个手势控制的3D星系——不用装任何插件":"0a09f680","王者荣耀：一台精密的行为工程机器":"a1eb57a1","小米MiMo降价风暴：百亿计划收官，Token价格对标DeepSeek":"27442193","收藏夹大公开：20 个超实用的免费网站工具":"b226a758","宇宙十大终极思想实验：从忒修斯之船到玻尔兹曼大脑":"efc7bf68","🎂 生日快乐！":"a2f9fef0","时代的风口：Token 中转，一门被低估的生意":"e2aeb68e","从 OpenClaw 到 Hermes：一个普通人的 AI Agent 进化之路":"9948ca26","你看到的，未必是真相":"53d3fd92","AI生成的手账：春日樱花漫步":"a144e747","最近在听的歌 —— 一份私藏歌单 🎵":"d5ef3c22","从历史分工到现代对立：两性议题的深层溯源":"6f119e9b","自动部署测试文章":"88d2f7af","我的AI工具折腾之路":"67f1af19","疲惫的一天":"c87302f1","OpenClaw 使用后感：从踩坑到真香，一个普通人的 AI Agent 之旅":"12a0b0a5"};
 const collections=[{"name":"音乐","count":4},{"name":"电脑浏览器使用","count":7},{"name":"电脑优化","count":5},{"name":"网页交互","count":3},{"name":"安卓软件","count":1},{"name":"自建服务","count":1}];
 // ===== ARTICLES_END =====
 
@@ -589,7 +633,12 @@ const collections=[{"name":"音乐","count":4},{"name":"电脑浏览器使用","
 articles.sort((a,b) => new Date(b.date) - new Date(a.date));
 
 // ===== 评论系统（Cloudflare KV + 管理员） =====
-const fmtDate = d => d ? d.replace('T',' ').substring(0,10) : d;
+// 日期显示：统一显示到分钟（北京时间），如 2026-12-26 22:18
+const fmtDate = d => {
+  if(!d) return d;
+  const s = String(d).replace('T',' ');
+  return s.length >= 16 ? s.substring(0,16) : s.substring(0,10);
+};
 const API_BASE = '/api/comments';
 
 // 用文章标题生成固定 slug
@@ -768,6 +817,7 @@ let _collFilter=null;
 document.addEventListener('DOMContentLoaded',async ()=>{
   history.scrollRestoration='manual';window.scrollTo(0,0);
   renderCards();initScroll();initQuote();initUptime();initArchives();initGB();
+  refreshMeta(); // 不阻塞首屏：后台拉最新文章列表，避免「首次打开是旧列表，刷新才更新」
   await Promise.all([updateStats(), loadAllLikes(), loadPinned(), loadHiddenArticles()]);
   updateAdminBtn();
   if (!!_adminToken) await loadDeletedArticles();
@@ -878,16 +928,73 @@ function renderCards(){
 }
 function goPage(p){curPage=p;renderCards();window.scrollTo({top:0,behavior:'smooth'})}
 
+// ===== 文章列表热更新 =====
+// 旧 HTML 被浏览器/App 缓存时，内联 articles 会过期（表现为「打开看不到新文章，刷新才有」）。
+// 这里用 no-store 拉 articles-meta.json，版本号不一致就原地热替换并重渲染 —— 无需刷新。
+let _metaChecked = false;
+async function refreshMeta(){
+  if(_metaChecked) return; _metaChecked = true;
+  try{
+    const r = await fetch('articles-meta.json',{cache:'no-store'});
+    if(!r.ok) return;
+    const d = await r.json();
+    if(!d || !Array.isArray(d.articles) || !d.articles.length) return;
+    if(typeof META_VERSION !== 'undefined' && d.v === META_VERSION) return; // 已是最新
+    articles = d.articles;
+    articles.sort((a,b) => new Date(b.date) - new Date(a.date));
+    if(d.slugMap){ Object.keys(slugMap).forEach(k => delete slugMap[k]); Object.assign(slugMap, d.slugMap); }
+    if(Array.isArray(d.collections)){ collections.length = 0; d.collections.forEach(c => collections.push(c)); }
+    META_VERSION = d.v;
+    renderCards();
+    initArchives();
+    animateCounter(document.getElementById('statPosts'), articles.length);
+    // 正在看详情页时同步正文（新文章可能刚发布）
+    if(curArt){
+      const fresh = articles.find(x => x.title === curArt.title);
+      if(fresh){ curArt = fresh; }
+      else { showHome(true); }
+    }
+  }catch(e){}
+}
+
 // ===== Detail =====
-// Content cache for lazy-loaded articles
+// ===== 详情内容加载（带重试 + 单篇 JSON 兜底，避免「打开文章要刷新才出内容」）=====
 let _contentCache = null;
 let _contentFetchPromise = null;
 async function ensureContent() {
   if (_contentCache) return _contentCache;
   if (!_contentFetchPromise) {
-    _contentFetchPromise = fetch('articles-content.json').then(r => r.json()).then(d => { _contentCache = d; return d; });
+    _contentFetchPromise = (async () => {
+      let lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const r = await fetch('articles-content.json');
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const d = await r.json();
+          if (d && typeof d === 'object') { _contentCache = d; return d; }
+          throw new Error('bad content json');
+        } catch (e) { lastErr = e; }
+      }
+      _contentFetchPromise = null; // 失败的 promise 不能缓存，否则直到刷新前所有文章都打不开
+      throw lastErr || new Error('content load failed');
+    })();
   }
   return _contentFetchPromise;
+}
+// 取单篇正文：主 JSON → 单篇 content/{slug}.json 兜底
+async function fetchArticleContent(a) {
+  try {
+    const data = await ensureContent();
+    if (data && data[a.title]) return data[a.title];
+  } catch (e) {}
+  try {
+    const slug = (typeof slugMap !== 'undefined') && slugMap[a.title];
+    if (slug) {
+      const r = await fetch('content/' + slug + '.json');
+      if (r.ok) { const d = await r.json(); if (d && d.content) return d.content; }
+    }
+  } catch (e) {}
+  return null;
 }
 
 async function showDetail(id,noPush){
@@ -935,8 +1042,7 @@ async function showDetail(id,noPush){
     </div>`;
   // Lazy-load article content from JSON
   try {
-    const contentData = await ensureContent();
-    const articleContent = _articleEdits[a.title] || contentData[a.title] || '<p>内容加载失败</p>';
+    const articleContent = _articleEdits[a.title] || (await fetchArticleContent(a)) || '<p style="color:#f44">内容加载失败，请点击右上角 🔄 刷新重试</p>';
     const dContent = document.getElementById('dContent');
     dContent.innerHTML = articleContent;
     bindGPTriggers(dContent);
@@ -1394,6 +1500,12 @@ function closeSide(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('side').classList.contains('open'))closeSide()});
 
 // ===== Theme =====
+function refreshPage(){
+  // 刷新：清掉内容缓存 + SW/Cache 存储再重载，保证拿到最新 HTML 和列表
+  _contentCache=null;_contentFetchPromise=null;_metaChecked=false;
+  if('caches' in window){caches.keys().then(function(n){n.forEach(function(k){caches.delete(k)})}).catch(function(){})}
+  setTimeout(function(){ location.reload(); }, 60);
+}
 function clearCache(){
   _contentCache=null;
   _contentFetchPromise=null;
@@ -1734,7 +1846,8 @@ function renderArchives(years){
     html+=`<div style="font-size:.82rem;font-weight:600;color:var(--ac);padding:.35rem 0;border-bottom:1px solid var(--bdr);margin-bottom:.3rem">${curArchiveYear} 年 ${parseInt(curArchiveMonth.split('-')[1])} 月 · ${arts.length} 篇</div>`;
     html+=arts.map(a=>{
       const d=a.date.substring(8,10);
-      return `<div style="display:flex;align-items:baseline;gap:.4rem;font-size:.78rem;padding:.32rem .1rem;border-bottom:1px dashed var(--bdr);cursor:pointer;color:var(--tx2);transition:color .2s;line-height:1.4" onclick="goArticle(${a.id})"><span style="color:var(--tx3);font-size:.68rem;flex-shrink:0">${d}日</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.title}</span></div>`;
+      const hm=a.date.length>=16?a.date.substring(11,16):'';
+      return `<div style="display:flex;align-items:baseline;gap:.4rem;font-size:.78rem;padding:.32rem .1rem;border-bottom:1px dashed var(--bdr);cursor:pointer;color:var(--tx2);transition:color .2s;line-height:1.4" onclick="goArticle(${a.id})"><span style="color:var(--tx3);font-size:.66rem;flex-shrink:0;white-space:nowrap">${d}日 ${hm}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.title}</span></div>`;
     }).join('');
     el.innerHTML=html;
   }
@@ -1809,6 +1922,14 @@ function initScroll(){
       if(h&&h.startsWith('#/post/')){const a=findArticleByKey(decodeURIComponent(h.replace('#/post/','')));if(a){showDetail(a.id,true);return}}
       showHome(true);
     }
+  });
+  document.addEventListener('hashchange',()=>{
+    const h=location.hash;
+    if(h&&h.startsWith('#/post/')){
+      const a=findArticleByKey(decodeURIComponent(h.replace('#/post/','')));
+      if(a){ if(curArt&&curArt.id===a.id)return; showDetail(a.id,true); return; }
+    }
+    if(curArt) showHome(true);
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('collPanel').classList.contains('on'))closeColl();else if(document.getElementById('lb').classList.contains('on'))closeLB();else if(curArt)showHome();if(document.getElementById('editModal'))document.getElementById('editModal').style.display='none'}if(document.getElementById('lb').classList.contains('on')){if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)}});
 }

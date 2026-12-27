@@ -1,6 +1,6 @@
 ---
 title: "把 5 个网盘挂成一个本地 Z 盘：AList 部署全记录（含 12 个坑与反思）"
-date: 2026-09-17
+date: "2026-09-17 21:57"
 draft: false
 tags: ["AList", "网盘", "rclone", "Windows", "自建服务", "踩坑记录"]
 collection: "自建服务"

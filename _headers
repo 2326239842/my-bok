@@ -14,6 +14,11 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=600
   X-Content-Type-Options: nosniff
 
+# 文章列表元数据 — 不缓存（前端每次启动 no-store 拉取，保证首屏就是最新列表）
+/articles-meta.json
+  Cache-Control: no-cache, must-revalidate
+  X-Content-Type-Options: nosniff
+
 # 连连看游戏 — 允许同源 iframe 嵌入（CSP frame-ancestors 优先于 X-Frame-Options）
 /linkup/*
   Content-Security-Policy: frame-ancestors 'self'
