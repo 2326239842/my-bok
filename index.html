@@ -814,13 +814,24 @@ let curArt=null,isDark=false;
 let _collFilter=null;
 
 // ===== Init =====
-document.addEventListener('DOMContentLoaded',async ()=>{
-  history.scrollRestoration='manual';window.scrollTo(0,0);
-  renderCards();initScroll();initQuote();initUptime();initArchives();initGB();
-  refreshMeta(); // 不阻塞首屏：后台拉最新文章列表，避免「首次打开是旧列表，刷新才更新」
-  await Promise.all([updateStats(), loadAllLikes(), loadPinned(), loadHiddenArticles()]);
-  updateAdminBtn();
-  if (!!_adminToken) await loadDeletedArticles();
+// 注意：不能只靠 DOMContentLoaded。桌面端 App（Pake/Tauri 的 setHtml、局部注入）里脚本可能在
+// 文档已 load 之后才执行，DOMContentLoaded 永远不会触发 —— 表现就是「打开首屏空白，点一下
+// 最新优先（或刷新）才出现文章」。所以这里按 readyState 立即初始化，并加 load + 定时兜底。
+let _appInited = false;
+async function initApp(){
+  if (_appInited) return;
+  if (!document.getElementById('cards')) return; // DOM 还没就绪，等下一次触发
+  try {
+    renderCards();            // 关键第一步：先把列表画出来；失败会抛出 → 后续兜底会再试
+    _appInited = true;
+  } catch(e) { console.error('initApp renderCards failed', e); return; }
+  try { history.scrollRestoration='manual'; window.scrollTo(0,0); } catch(e) {}
+  [['initScroll',initScroll],['initQuote',initQuote],['initUptime',initUptime],['initArchives',initArchives],['initGB',initGB]]
+    .forEach(function(p){ try { p[1](); } catch(e) { console.error(p[0]+' failed', e); } });
+  try { refreshMeta(); } catch(e) {} // 不阻塞首屏：后台拉最新文章列表
+  try { await Promise.all([updateStats(), loadAllLikes(), loadPinned(), loadHiddenArticles()]); } catch(e) {}
+  try { updateAdminBtn(); } catch(e) {}
+  if (!!_adminToken) { try { await loadDeletedArticles(); } catch(e) {} }
   // Handle initial hash route (e.g. direct link to /#/post/xxx)
   const hash = window.location.hash;
   if (hash.startsWith('#/post/')) {
@@ -828,7 +839,12 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     const a = findArticleByKey(key);
     if (a) showDetail(a.id, true);
   }
-});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+else setTimeout(initApp, 0); // 已 load 完才执行本脚本时（桌面 App 注入场景）立刻初始化
+window.addEventListener('load', initApp);
+// 兜底：即使上面的事件都没触发（或被阻塞），也会在 0.3s / 1s / 2.5s / 4s 重试直到初始化成功
+[0, 300, 1000, 2500, 4000].forEach(function(d){ setTimeout(initApp, d); });
 
 // ===== Render Cards =====
 const PER_PAGE=25;let curPage=1;let _sortOrder='new';
