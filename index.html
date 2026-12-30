@@ -27,7 +27,7 @@ if ('serviceWorker' in navigator) {
 :root{
 --bg:#F0F2F5;--bg2:rgba(255,255,255,.72);--bg3:rgba(238,242,246,.7);--bg4:#E4E9EE;
 --bdr:rgba(255,255,255,.4);--bdr2:rgba(15,23,42,.1);
---tx:#1A1D21;--tx2:#525965;--tx3:#939AA4;
+--tx:#1A1D21;--tx2:#525965;--tx3:#767D89;
 --ac:#00B983;--ac-h:#00CF94;--ac2:rgba(0,185,131,.08);--ac3:rgba(0,185,131,.2);--ac-glow:rgba(0,185,131,.3);
 --coral:#FF6B45;--amber:#FFB800;--violet:#7C6AEF;
 --r:18px;--r2:12px;
@@ -606,8 +606,12 @@ html.dark #grassBG .bg-veil{opacity:.4}
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .nav, .card, .side, .coll-panel { background: rgba(255,255,255,.93) !important; }
-  .nav.scrolled { background: rgba(255,255,255,.96) !important; }
+  html:not(.dark) .nav, html:not(.dark) .side, html:not(.dark) .coll-panel { background: rgba(255,255,255,.94) !important; }
+  html:not(.dark) .nav.scrolled { background: rgba(255,255,255,.97) !important; }
+  html:not(.dark) .card { background: linear-gradient(135deg, rgba(var(--cc),.12), rgba(255,255,255,.95) 48%, rgba(255,255,255,.9)) !important; }
+  html.dark .nav, html.dark .card, html.dark .side, html.dark .coll-panel { background: rgba(18,20,29,.94) !important; }
+  html.dark .nav.scrolled { background: rgba(18,20,29,.97) !important; }
+  html.dark .card { background: linear-gradient(135deg, rgba(var(--cc),.22), rgba(18,20,29,.95) 48%, rgba(18,20,29,.92)) !important; }
 }
 /* AI 助手悬浮入口外观（覆盖 Appflow SDK 默认图标布局） */
 #appflow-chat-container > div:first-child{
@@ -618,6 +622,59 @@ html.dark #grassBG .bg-veil{opacity:.4}
 #appflow-chat-container > div:first-child:hover{transform:translateY(-3px) scale(1.06)}
 #appflow-chat-container > div:first-child span.ant-avatar{background:transparent!important;border-radius:14px!important;overflow:hidden}
 #appflow-chat-container > div:first-child img{border-radius:14px!important;object-fit:cover!important}
+/* ═══ 深色主题修复：glass 变量翻转 + 文字对比度 ═══ */
+html.dark{
+  color-scheme: dark;
+  --glass-bg: rgba(20,22,32,.60)!important;
+  --glass-bg-strong: rgba(16,18,26,.82)!important;
+  --glass-bdr: 1px solid rgba(255,255,255,.10)!important;
+  --glass-sh: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.06), inset 0 -1px 1px rgba(0,0,0,.22)!important;
+  --glass-sh-hover: 0 12px 40px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.08)!important;
+  --tx2: #b8bccb!important;
+  --tx3: #9aa1b6!important;
+  --sh-sm: 0 1px 3px rgba(0,0,0,.35)!important;
+  --sh-md: 0 4px 16px rgba(0,0,0,.4)!important;
+  --sh-lg: 0 12px 40px rgba(0,0,0,.45)!important;
+}
+html.dark .comment-form textarea, html.dark .comment-form input{color:var(--tx)}
+html.dark .comment-form input::placeholder, html.dark .comment-form textarea::placeholder{color:var(--tx3)}
+
+/* ═══ 卡片彩色变化（按文章 id 取 6 色之一） ═══ */
+.card{--cc:0,185,131;--ccd:#00795A;--cch:#3bd9ac}
+.card[data-c="1"]{--cc:255,107,69;--ccd:#C2411C;--cch:#ff9877}
+.card[data-c="2"]{--cc:124,106,239;--ccd:#5B49C8;--cch:#a79aff}
+.card[data-c="3"]{--cc:245,166,35;--ccd:#8f6200;--cch:#ffc85c}
+.card[data-c="4"]{--cc:14,165,233;--ccd:#0b7ea8;--cch:#5ccbf5}
+.card[data-c="5"]{--cc:236,88,150;--ccd:#b83a6b;--cch:#ff8fb8}
+
+/* 左侧色条：每张卡自己的颜色，常驻可见 */
+.card::before{background:linear-gradient(180deg,rgb(var(--cc)),rgba(var(--cc),0));opacity:.55}
+.card:hover::before{opacity:1}
+/* hover 光晕跟随卡片颜色 */
+.card:hover{border-color:rgba(var(--cc),.55);box-shadow:var(--glass-sh-hover),0 0 0 1px rgba(var(--cc),.25)}
+/* 浅色：彩色渐变玻璃 */
+html:not(.dark) .card{
+  background:linear-gradient(135deg,rgba(var(--cc),.12),rgba(255,255,255,.62) 46%,rgba(255,255,255,.46));
+  border-color:rgba(var(--cc),.26);
+}
+html:not(.dark) .card.pinned{
+  background:linear-gradient(135deg,rgba(var(--cc),.20),rgba(255,255,255,.60));
+  border-color:rgba(var(--cc),.42);
+}
+/* 深色：暗底 + 卡片色 tint */
+html.dark .card{
+  background:linear-gradient(135deg,rgba(var(--cc),.22),rgba(20,22,32,.72) 48%,rgba(20,22,32,.80));
+  border-color:rgba(var(--cc),.32);
+}
+html.dark .card.pinned{
+  background:linear-gradient(135deg,rgba(var(--cc),.30),rgba(20,22,32,.78));
+  border-color:rgba(var(--cc),.5);
+}
+/* 标签跟随卡片颜色 */
+.card-tag{background:rgba(var(--cc),.13);color:var(--ccd)}
+.card:hover .card-tag{background:rgba(var(--cc),.22)}
+html.dark .card-tag{background:rgba(var(--cc),.20);color:var(--cch)}
+html.dark .card:hover .card-tag{background:rgba(var(--cc),.30)}
 </style>
 </head>
 <body>
@@ -1025,14 +1082,14 @@ function renderCards(){
     html+='<div style=\"font-size:.78rem;color:var(--ac);margin-bottom:.4rem;letter-spacing:.05em\">📌 置顶</div>';
     html+=pinned.map((a,i)=>{
       const cmts=_cmtCountCache[a.title]||0;
-      return '<div class=\"card pinned\" onclick=\"showDetail('+a.id+')\" style=\"animation-delay:'+(i*60)+'ms;border-color:var(--ac3);background:var(--ac2)\">\n      <div class=\"card-top\">\n        <div class=\"card-title\">📌 '+a.title+'</div>\n        <div class=\"card-date\">📅 '+fmtDate(a.date)+'</div>\n      </div>\n      <div class=\"card-summary\">'+a.summary+'</div>\n      <div class=\"card-bottom\">\n        '+a.tags.map(function(t){return '<span class=\"card-tag\">'+t+'</span>'}).join('')+'\n        <span class=\"card-comments\">💬 '+cmts+'</span>\n      </div>\n    </div>';
+      return '<div class=\"card pinned\" data-c=\"'+(a.id%6)+'\" onclick=\"showDetail('+a.id+')\" style=\"animation-delay:'+(i*60)+'ms\">\n      <div class=\"card-top\">\n        <div class=\"card-title\">📌 '+a.title+'</div>\n        <div class=\"card-date\">📅 '+fmtDate(a.date)+'</div>\n      </div>\n      <div class=\"card-summary\">'+a.summary+'</div>\n      <div class=\"card-bottom\">\n        '+a.tags.map(function(t){return '<span class=\"card-tag\">'+t+'</span>'}).join('')+'\n        <span class=\"card-comments\">💬 '+cmts+'</span>\n      </div>\n    </div>';
     }).join('');
   }
   html+=paged.map((a,i)=>{
     const cmts=_cmtCountCache[a.title]||0;
     const isHidden = !!_adminToken && _hiddenArticles.includes(a.title);
     const hiddenBadge = isHidden ? '<span style="font-size:.65rem;color:#ff9800;border:1px solid #ff9800;border-radius:4px;padding:.1rem .4rem;margin-left:.5rem;vertical-align:middle">👁️‍🗨️ 隐藏</span>' : '';
-    return `<div class="card" onclick="showDetail(${a.id})" style="animation-delay:${i*60}ms${isHidden ? ';border-color:#ff980066;background:linear-gradient(135deg,var(--bg3),#ff980010)':''}">
+    return `<div class="card" data-c="${a.id%6}" onclick="showDetail(${a.id})" style="animation-delay:${i*60}ms${isHidden ? ';border-color:#ff980066;background:linear-gradient(135deg,var(--bg3),#ff980010)':''}">
       <div class="card-top">
         <div class="card-title">${a.title}${hiddenBadge}</div>
         <div class="card-date">📅 ${fmtDate(a.date)}</div>
@@ -1681,7 +1738,7 @@ function toggleTheme(){
   s.setProperty('--bdr2',isDark?'#3a3a50':'#ccc');
   s.setProperty('--tx',isDark?'#eee':'#1a1a1a');
   s.setProperty('--tx2',isDark?'#aaa':'#555');
-  s.setProperty('--tx3',isDark?'#666':'#999');
+  s.setProperty('--tx3',isDark?'#9aa1b6':'#767d89');
   document.querySelector('.nav-r button:last-child').textContent=isDark?'🌙':'☀️';
 }
 
