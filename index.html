@@ -587,6 +587,38 @@ html.dark #grassBG .bg-veil{opacity:.4}
   .nav-r{gap:.25rem}
 }
 </style>
+<style>
+/* 移动端性能模式（安卓 WebView / 手机）：停掉重动画 + 去掉毛玻璃，解决滚动掉帧/闪屏 */
+@media (max-width: 900px), (hover: none) and (pointer: coarse){
+  #grassBG .bg-rays,
+  #grassBG .bg-beam,
+  #grassBG .bg-sparkles,
+  #grassBG .bg-ripples,
+  #grassBG .bg-orbit,
+  #grassBG .bg-ring,
+  #grassBG .bg-dots,
+  #grassBG .bg-floor,
+  #grassBG .bg-grid { display: none !important; }
+  #grassBG .bg-blob,
+  #grassBG .bg-aurora { animation: none !important; will-change: auto !important; }
+  body::before { animation: none !important; }
+  .nav, .card, .side, .coll-panel, .coll-card, .share-bar, .toc, .gt-panel, .nav-more {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .nav, .card, .side, .coll-panel { background: rgba(255,255,255,.93) !important; }
+  .nav.scrolled { background: rgba(255,255,255,.96) !important; }
+}
+/* AI 助手悬浮入口外观（覆盖 Appflow SDK 默认图标布局） */
+#appflow-chat-container > div:first-child{
+  width:52px!important;height:52px!important;border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(0,185,131,.32),0 2px 10px rgba(15,23,42,.14)!important;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s!important;
+}
+#appflow-chat-container > div:first-child:hover{transform:translateY(-3px) scale(1.06)}
+#appflow-chat-container > div:first-child span.ant-avatar{background:transparent!important;border-radius:14px!important;overflow:hidden}
+#appflow-chat-container > div:first-child img{border-radius:14px!important;object-fit:cover!important}
+</style>
 </head>
 <body>
 
@@ -674,6 +706,7 @@ html.dark #grassBG .bg-veil{opacity:.4}
         <div id="statChart" style="font-size:.75rem;color:var(--tx2)"></div>
       </div>
       <div class="side-links">
+        <a class="side-link" style="cursor:pointer" onclick="openAIAssistant()">🤖 AI 助手</a>
         <a class="side-link" href="https://github.com/2326239842" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank');return false">🐙 GitHub</a>
         <a class="side-link" href="mailto:wyd2326239842@outlook.com" onclick="window.location.href=this.href;return false">📧 邮件</a>
         <a class="side-link" href="https://yadongw.dpdns.org" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank');return false">🏠 个人主页</a>
@@ -2265,6 +2298,82 @@ gpInit();
   }
   window.setGrass=setGrass;
   window.toggleGrassPanel=toggleGrassPanel;
+})();
+</script>
+<!-- AI 助手悬浮挂件（阿里云 Appflow Chat SDK）+ 看门狗 -->
+<script src="https://o.alicdn.com/appflow/chatbot/v1/AppflowChatSDK.js"></script>
+<script>
+(function(){
+  var AI_CFG = {
+    integrateConfig: {
+      integrateId: 'cit-dc587095b27340758d0e',
+      domain: { requestDomain: 'https://1745774069533909.appflow.aliyunnest.com' }
+    }
+  };
+  function sdkReady(){ return !!(window.APPFLOW_CHAT_SDK && window.APPFLOW_CHAT_SDK.init); }
+  // 挂载/重挂挂件；open=true 时直接展开聊天窗口
+  function mountAI(open){
+    if(!sdkReady()) return false;
+    var cfg = open
+      ? { integrateConfig: AI_CFG.integrateConfig, defaultVisible: true }
+      : { integrateConfig: AI_CFG.integrateConfig };
+    try { window.APPFLOW_CHAT_SDK.init(cfg); return true; } catch(e){ return false; }
+  }
+  // 首次挂载（SDK 脚本可能加载慢，最多重试 30 秒）
+  (function boot(n){
+    if(mountAI(false)) return;
+    if(n < 60) setTimeout(function(){ boot(n+1); }, 500);
+  })(0);
+  // 侧栏「🤖 AI 助手」入口：重挂并直接打开聊天窗口
+  window.openAIAssistant = function(){
+    try { if(typeof closeSide === 'function') closeSide(); } catch(e){}
+    if(mountAI(true)) return;
+    var t = setInterval(function(){ if(mountAI(true)) clearInterval(t); }, 400);
+    setTimeout(function(){ clearInterval(t); }, 8000);
+  };
+  // 看门狗：有些关闭路径会把整个挂件容器移除（SDK close()），这里检测到后自动恢复悬浮入口
+  var seen = false;
+  setInterval(function(){
+    if(!sdkReady()) return;
+    var el = document.getElementById('appflow-chat-container');
+    if(el && el.children.length){ seen = true; return; }
+    if(!el && seen){ seen = false; mountAI(false); }
+  }, 1200);
+
+  // 自定义图标 + 隐藏「深度思考」段（模型仍会思考，但界面不再铺一大段英文推理）
+  var AI_ICON = '/images/ai-assistant.svg';
+  function tidyAI(){
+    var root = document.getElementById('appflow-chat-container');
+    if(root){
+      var imgs = root.querySelectorAll(':scope > div img');
+      for(var i=0;i<imgs.length;i++){
+        if(imgs[i].getAttribute('src') !== AI_ICON) imgs[i].setAttribute('src', AI_ICON);
+      }
+    }
+    var box = document.querySelector('.appflow-chatbot-box');
+    if(box){
+      var navImgs = box.querySelectorAll('.Navbar img');
+      for(var j=0;j<navImgs.length;j++){
+        if(navImgs[j].getAttribute('src') !== AI_ICON) navImgs[j].setAttribute('src', AI_ICON);
+      }
+      var ds = box.querySelectorAll('details');
+      for(var k=0;k<ds.length;k++){
+        var d = ds[k];
+        if(d.__aiHidden) continue;
+        var s = d.querySelector('summary');
+        if(s && /深度思考|思考过程|Thinking|Reasoning/i.test(s.textContent||'')){
+          d.style.display = 'none';
+          d.__aiHidden = 1;
+        }
+      }
+    }
+  }
+  var _tidyTimer = null;
+  new MutationObserver(function(){
+    if(_tidyTimer) return;
+    _tidyTimer = setTimeout(function(){ _tidyTimer = null; tidyAI(); }, 80);
+  }).observe(document.body, {childList:true, subtree:true});
+  setTimeout(tidyAI, 800);
 })();
 </script>
 </body>
